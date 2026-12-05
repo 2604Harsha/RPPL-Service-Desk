@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pydantic
+email-validator
+pwdlib[argon2]
+PyJWT
+msal
+beautifulsoup4
