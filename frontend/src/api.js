@@ -2,7 +2,7 @@ import axios from "axios";
 
 const defaultApiUrl = import.meta.env.PROD
   ? "https://rppl-service.onrender.com/api"
-  : "http://localhost:8000/api";
+  : "http://localhost:8000/api/auth/login";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL?.trim() || defaultApiUrl,
