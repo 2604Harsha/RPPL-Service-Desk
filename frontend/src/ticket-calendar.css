@@ -1,0 +1,287 @@
+
+/* ==========================================
+   RPPL PREMIUM TICKET CALENDAR ANIMATIONS
+========================================== */
+
+/* Calendar entrance */
+.ticket-calendar {
+  animation: calendarReveal 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes calendarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Calendar toolbar */
+.ticket-calendar .calendar-toolbar {
+  animation: calendarReveal 450ms ease both;
+}
+
+.ticket-calendar .calendar-toolbar h2 {
+  transition: color 250ms ease;
+}
+
+.ticket-calendar .calendar-toolbar h2:hover {
+  color: var(--primary);
+}
+
+/* Weekday headings */
+.ticket-calendar .calendar-weekday {
+  transition: color 200ms ease;
+}
+
+.ticket-calendar .calendar-weekday:hover {
+  color: var(--primary);
+}
+
+/* Calendar day cells */
+.ticket-calendar .calendar-day {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+  animation: calendarDayReveal 400ms ease both;
+}
+
+@keyframes calendarDayReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle hover background */
+.ticket-calendar .calendar-day::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(41, 76, 165, 0.10),
+    rgba(88, 61, 112, 0.08)
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* Hover effect */
+.ticket-calendar .calendar-day:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  background: rgba(222, 232, 246, 0.95);
+  box-shadow: 0 7px 16px rgba(41, 76, 165, 0.12);
+}
+
+.ticket-calendar .calendar-day:hover::before {
+  opacity: 1;
+}
+
+/* Active / selected date */
+.ticket-calendar .calendar-day[aria-pressed="true"] {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: linear-gradient(
+    145deg,
+    rgba(41, 76, 165, 0.18),
+    rgba(88, 61, 112, 0.10)
+  );
+  box-shadow:
+    0 5px 16px rgba(41, 76, 165, 0.13),
+    inset 0 0 0 1px rgba(41, 76, 165, 0.12);
+}
+
+/* Selected date hover */
+.ticket-calendar .calendar-day[aria-pressed="true"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(41, 76, 165, 0.18);
+}
+
+/* Today's date */
+.ticket-calendar .calendar-day[aria-current="date"] {
+  border-color: #294ca5;
+  background: rgba(41, 76, 165, 0.08);
+}
+
+.ticket-calendar .calendar-day[aria-current="date"] strong {
+  color: #244496;
+  text-decoration: none;
+}
+
+/* Date number */
+.ticket-calendar .calendar-day strong {
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.ticket-calendar .calendar-day:hover strong {
+  transform: scale(1.08);
+}
+
+/* Ticket count */
+.ticket-calendar .calendar-count {
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.ticket-calendar .calendar-day:hover .calendar-count {
+  transform: translateX(2px);
+}
+
+.ticket-calendar .calendar-count.has-tickets {
+  color: #24796f;
+  font-weight: 750;
+}
+
+/* Focus accessibility */
+.ticket-calendar .calendar-day:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(41, 76, 165, 0.10);
+}
+
+/* Calendar grid transitions */
+.ticket-calendar .calendar-grid {
+  transition: opacity 200ms ease;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .ticket-calendar .calendar-day:hover {
+    transform: translateY(-2px);
+  }
+
+  .ticket-calendar .calendar-day[aria-pressed="true"] {
+    transform: none;
+  }
+
+  .ticket-calendar .calendar-day {
+    animation-duration: 300ms;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ticket-calendar,
+  .ticket-calendar * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.ticket-calendar {
+  min-width: 0;
+}
+
+.ticket-calendar .calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ticket-calendar .calendar-toolbar h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.ticket-calendar .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ticket-calendar .calendar-weekday {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ticket-calendar .calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.05);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ticket-calendar .calendar-day:hover,
+.ticket-calendar .calendar-day:focus-visible {
+  border-color: var(--primary);
+}
+
+.ticket-calendar .calendar-day:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ticket-calendar .calendar-day[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.ticket-calendar .calendar-day[aria-current="date"] strong {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 4px;
+}
+
+.ticket-calendar .calendar-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-calendar .calendar-count.has-tickets {
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .ticket-calendar .calendar-grid {
+    gap: 3px;
+  }
+
+  .ticket-calendar .calendar-day {
+    min-height: 54px;
+    padding: 5px;
+    border-radius: 6px;
+  }
+
+  .ticket-calendar .calendar-count-word {
+    display: none;
+  }
+}

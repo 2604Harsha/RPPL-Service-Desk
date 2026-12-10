@@ -1,0 +1,1051 @@
+
+/* ==========================================
+   REPORTS & ANALYTICS – PREMIUM ANIMATIONS
+   ========================================== */
+
+/* Main page entrance */
+.insights {
+  animation: insightsPageEnter 0.55s ease both;
+}
+
+@keyframes insightsPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Analytics cards */
+.insights .ins-card,
+.insights .ins-filters,
+.insights .ins-message {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+  animation: insightsCardEnter 0.55s ease both;
+}
+
+@keyframes insightsCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.insights .ins-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(44, 74, 157, 0.3);
+  box-shadow:
+    0 22px 42px -12px rgba(30, 54, 88, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Card headings */
+.insights .ins-card h2 {
+  transition: color 0.2s ease;
+}
+
+.insights .ins-card:hover h2 {
+  color: var(--primary);
+}
+
+/* Filter controls */
+.insights .ins-filters input,
+.insights .sd-chart-controls select,
+.insights .sd-bucket-select select {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.insights .ins-filters input:focus,
+.insights .sd-chart-controls select:focus,
+.insights .sd-bucket-select select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(44, 74, 157, 0.12);
+  outline: none;
+}
+
+/* Buttons */
+.insights button {
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
+}
+
+.insights button:enabled:hover {
+  transform: translateY(-2px);
+}
+
+.insights button:enabled:active {
+  transform: scale(0.97);
+}
+
+.insights button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chart toggle buttons */
+.insights .sd-chart-toggle button {
+  position: relative;
+  overflow: hidden;
+}
+
+.insights .sd-chart-toggle button[aria-pressed="true"] {
+  box-shadow: 0 5px 14px rgba(177, 117, 76, 0.2);
+}
+
+.insights .sd-chart-toggle button:not([aria-pressed="true"]):hover {
+  background: rgba(44, 74, 157, 0.12);
+  border-color: var(--primary);
+}
+
+/* Bar chart animation */
+.insights .sd-stack {
+  transform-origin: bottom;
+  animation: chartBarEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes chartBarEnter {
+  from {
+    transform: scaleY(0.05);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.insights .sd-stack > span {
+  transition:
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.insights .sd-column:hover .sd-stack > span {
+  filter: brightness(1.15);
+}
+
+.insights .sd-column:hover .sd-column-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.insights .sd-column-label {
+  transition: color 0.2s ease;
+}
+
+/* Chart values */
+.insights .sd-bar-value {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.insights .sd-column:hover .sd-bar-value {
+  color: var(--primary);
+  transform: translateX(-50%) translateY(-3px);
+}
+
+/* Pie chart */
+.insights .sd-pie {
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+  animation: pieChartEnter 0.8s ease both;
+}
+
+@keyframes pieChartEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.75) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.insights .sd-pie:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 8px 12px rgba(30, 54, 88, 0.16));
+}
+
+/* Pie chart legend */
+.insights .sd-pie-legend li {
+  transition:
+    background 0.2s ease,
+    padding 0.2s ease,
+    border-radius 0.2s ease;
+}
+
+.insights .sd-pie-legend li:hover {
+  padding-right: 9px;
+  padding-left: 9px;
+  border-radius: 8px;
+  background: rgba(44, 74, 157, 0.07);
+}
+
+.insights .sd-color-dot {
+  transition: transform 0.2s ease;
+}
+
+.insights .sd-pie-legend li:hover .sd-color-dot {
+  transform: scale(1.3);
+}
+
+/* Horizontal chart bars */
+.insights .ins-track > span {
+  transform-origin: left;
+  animation: horizontalBarEnter 0.9s ease both;
+  transition: filter 0.2s ease;
+}
+
+@keyframes horizontalBarEnter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.insights .ins-chart li:hover .ins-track > span {
+  filter: brightness(1.2);
+}
+
+.insights .ins-chart li {
+  transition:
+    background 0.2s ease,
+    padding 0.2s ease;
+}
+
+.insights .ins-chart li:hover {
+  padding-right: 8px;
+  padding-left: 8px;
+  border-radius: 8px;
+  background: rgba(44, 74, 157, 0.06);
+}
+
+/* SLA metrics */
+.insights .ins-metrics > div {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.insights .ins-metrics > div:hover {
+  transform: translateY(-4px);
+  border-color: rgba(44, 74, 157, 0.3);
+  background: rgba(229, 237, 249, 0.8);
+  box-shadow: 0 10px 22px rgba(30, 54, 88, 0.1);
+}
+
+.insights .ins-metrics dd {
+  transition: color 0.2s ease;
+}
+
+.insights .ins-metrics > div:hover dd {
+  color: var(--primary);
+}
+
+/* SLA badges */
+.insights .ins-badge {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.insights .ins-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(30, 54, 88, 0.1);
+}
+
+/* Report tables */
+.insights .ins-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.insights .ins-table tbody tr:hover {
+  background: rgba(44, 74, 157, 0.055);
+}
+
+.insights .ins-table td a {
+  transition: color 0.2s ease;
+}
+
+.insights .ins-table td a:hover {
+  color: var(--primary);
+}
+
+/* Pagination */
+.insights .ins-pagination button:enabled:hover {
+  box-shadow: 0 4px 12px rgba(44, 74, 157, 0.12);
+}
+
+/* Expandable chart details */
+.insights .sd-chart-details {
+  animation: detailsEnter 0.3s ease both;
+}
+
+@keyframes detailsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.insights .sd-chart-details summary {
+  transition: color 0.2s ease;
+}
+
+.insights .sd-chart-details summary:hover {
+  color: var(--primary);
+}
+
+/* Scrollbar styling */
+.insights .ins-table-scroll,
+.insights .sd-graph-scroll,
+.insights .ins-chart,
+.insights .sd-pie-legend {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(44, 74, 157, 0.35) transparent;
+}
+
+.insights .ins-table-scroll::-webkit-scrollbar,
+.insights .sd-graph-scroll::-webkit-scrollbar,
+.insights .ins-chart::-webkit-scrollbar,
+.insights .sd-pie-legend::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.insights .ins-table-scroll::-webkit-scrollbar-thumb,
+.insights .sd-graph-scroll::-webkit-scrollbar-thumb,
+.insights .ins-chart::-webkit-scrollbar-thumb,
+.insights .sd-pie-legend::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: rgba(44, 74, 157, 0.35);
+}
+
+/* Accessibility */
+.insights :is(button, a, select, input, summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Responsive animation adjustments */
+@media (max-width: 600px) {
+  .insights .ins-card:hover,
+  .insights .ins-metrics > div:hover {
+    transform: none;
+  }
+
+  .insights .ins-card {
+    animation-duration: 0.4s;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .insights,
+  .insights *,
+  .insights *::before,
+  .insights *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .insights .ins-card:hover,
+  .insights button:hover,
+  .insights .ins-metrics > div:hover {
+    transform: none;
+  }
+}
+
+
+
+/* ==========================================
+   REPORTS, ANALYTICS AND SLA MEASUREMENT
+   ========================================== */
+
+.insights {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.insights > h1 {
+  margin: 4px 0 24px;
+}
+
+.insights .ins-card h2 {
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.insights p,
+.insights small {
+  color: var(--muted);
+}
+
+
+/* Same surface as the existing .glass panels */
+
+.insights .ins-card,
+.insights .ins-filters,
+.insights .ins-message {
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 22px;
+  background: linear-gradient(
+    160deg,
+    rgba(231, 237, 249, 0.97) 0%,
+    rgba(222, 232, 246, 0.97) 100%
+  );
+  border: 1px solid var(--border);
+  border-top-color: var(--border-top);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 38px -12px rgba(30, 54, 88, 0.19),
+    inset 0 1px 0 rgba(52, 73, 108, 0.08);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+
+/* Date filters use the existing global input styles */
+
+.insights .ins-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.insights .ins-filters label {
+  display: grid;
+  flex: 0 1 210px;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.insights .ins-filters input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* Same appearance as the existing .primary-button */
+
+.insights .ins-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 11px 18px;
+  border: 1px solid rgba(97, 116, 149, 0.35);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #1b3987);
+  color: #e4edff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px -4px rgba(44, 74, 157, 0.38),
+    inset 0 1px 0 rgba(52, 73, 108, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.insights .ins-filters button:enabled:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.insights :is(button, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/* Report and SLA tables use the global table, th, td and tr rules */
+
+.insights .ins-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.insights .ins-table {
+  width: 100%;
+  margin: 0;
+}
+
+.insights .ins-table td:first-child {
+  white-space: nowrap;
+}
+
+.insights .ins-table td:first-child a {
+  font-weight: 600;
+}
+
+
+/* Same appearance as the Tickets pagination */
+
+.insights .ins-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.insights .ins-pagination button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(52, 73, 108, 0.04);
+  color: #223753;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.insights .ins-pagination button:enabled:hover {
+  border-color: var(--primary);
+  background: rgba(44, 74, 157, 0.12);
+}
+
+
+/* Analytics summary and charts */
+
+.insights .ins-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.insights .ins-total > span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.insights .ins-total strong,
+.insights .ins-compliance {
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.insights .ins-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.insights .ins-chart {
+  max-height: 24rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insights .ins-chart li {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(45px, 2fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.insights .ins-chart li:last-child {
+  border-bottom: 0;
+}
+
+.insights .ins-chart-label {
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.insights .ins-chart strong {
+  min-width: 3ch;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.insights .ins-track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(57, 76, 107, 0.14);
+}
+
+.insights .ins-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+
+/* SLA summary uses the existing ticket details panel styling */
+
+.insights .ins-compliance {
+  margin-bottom: 10px;
+}
+
+.insights .ins-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.insights .ins-metrics > div {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(229, 237, 249, 0.42);
+}
+
+.insights .ins-metrics dt {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.insights .ins-metrics dd {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* SLA badges use the existing ticket status and priority colors */
+
+.insights .ins-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.insights .ins-sla-met {
+  color: #244496;
+  background: rgba(44, 74, 157, 0.12);
+  border-color: rgba(44, 74, 157, 0.25);
+}
+
+.insights .ins-sla-open {
+  color: #513866;
+  background: rgba(99, 69, 142, 0.12);
+  border-color: rgba(99, 69, 142, 0.25);
+}
+
+.insights .ins-sla-late {
+  color: #783a18;
+  background: rgba(185, 101, 44, 0.15);
+  border-color: rgba(185, 101, 44, 0.28);
+}
+
+.insights .ins-sla-overdue {
+  color: #702633;
+  background: rgba(181, 65, 88, 0.15);
+  border-color: rgba(181, 65, 88, 0.28);
+}
+
+.insights .ins-sla-unknown {
+  color: var(--muted);
+  background: rgba(57, 76, 107, 0.08);
+  border-color: var(--border);
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+  .insights .ins-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .insights .ins-card,
+  .insights .ins-filters,
+  .insights .ins-message {
+    padding: 16px;
+  }
+
+  .insights .ins-filters label {
+    flex: 1 1 145px;
+  }
+
+  .insights .ins-filters button {
+    width: 100%;
+  }
+
+  .insights .ins-pagination {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .insights .ins-chart li {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insights .ins-filters button,
+  .insights .ins-pagination button {
+    transition: none;
+  }
+
+  .insights .ins-filters button:enabled:hover {
+    transform: none;
+  }
+}
+
+/* Chart headers and controls */
+
+.insights .sd-chart-heading,
+.insights .sd-chart-controls,
+.insights .sd-chart-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.insights .sd-chart-heading {
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.insights .sd-chart-heading h2 {
+  margin: 0;
+}
+
+.insights .sd-chart-controls {
+  gap: 12px;
+}
+
+.insights .sd-chart-controls label,
+.insights .sd-bucket-select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.insights .sd-chart-controls select,
+.insights .sd-bucket-select select {
+  width: auto;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+
+.insights .sd-bucket-select {
+  margin-bottom: 18px;
+}
+
+.insights .sd-chart-toggle {
+  gap: 4px;
+}
+
+.insights .sd-chart-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(57, 76, 107, 0.07);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.insights .sd-chart-toggle button[aria-pressed="true"] {
+  color: #223753;
+  background: #f3b489;
+  border-color: #b1754c;
+}
+
+.insights .sd-chart-note,
+.insights .sd-empty {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Vertical bars and count axis */
+
+.insights .sd-axis-title {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.insights .sd-graph-frame {
+  --plot-height: 180px;
+  --plot-headroom: 24px;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.insights .sd-y-axis {
+  position: relative;
+  height: var(--plot-height);
+  margin-top: var(--plot-headroom);
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.insights .sd-y-axis > span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(50%);
+}
+
+.insights .sd-graph-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.insights .sd-graph-scroll:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.insights .sd-plot {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding-top: var(--plot-headroom);
+}
+
+.insights .sd-grid-lines {
+  position: absolute;
+  top: var(--plot-headroom);
+  right: 0;
+  left: 0;
+  height: var(--plot-height);
+  pointer-events: none;
+}
+
+.insights .sd-grid-lines i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px dashed rgba(57, 76, 107, 0.27);
+}
+
+.insights .sd-column {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--plot-height) auto;
+  min-width: 0;
+}
+
+.insights .sd-column-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--plot-height);
+}
+
+.insights .sd-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  width: min(50%, 48px);
+}
+
+.insights .sd-stack > span {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.insights .sd-stack > span:last-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.insights .sd-bar-value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 3px;
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.insights .sd-column-label {
+  display: block;
+  padding: 9px 5px 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Pie charts and legends */
+
+.insights .sd-pie-layout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.insights .sd-pie {
+  width: clamp(140px, 16vw, 210px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.insights .sd-pie-legend,
+.insights .sd-series-key {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insights .sd-pie-legend {
+  flex: 1 1 210px;
+  min-width: 0;
+  max-height: 255px;
+  overflow-y: auto;
+}
+
+.insights .sd-pie-legend li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 58px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.insights .sd-pie-legend strong,
+.insights .sd-pie-legend small {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.insights .sd-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+
+.insights .sd-series-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.insights .sd-series-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.insights .sd-chart-details {
+  margin-top: 14px;
+}
+
+.insights .sd-chart-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.insights .sd-chart-details[open] summary {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .insights .sd-chart-controls {
+    width: 100%;
+  }
+
+  .insights .sd-graph-frame {
+    --plot-height: 150px;
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .insights .sd-pie-layout {
+    gap: 16px;
+  }
+}

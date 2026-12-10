@@ -1,0 +1,210 @@
+/* Bell beside the existing profile */
+.rppl-bell-host {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+button.rppl-bell-button,
+button.rppl-drawer-close {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  padding: 0;
+  color: #243c60;
+  background: #ffffff;
+  border: 1px solid #cad5e3;
+  border-radius: 12px;
+  box-shadow: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button.rppl-bell-button {
+  width: 44px;
+  height: 44px;
+}
+
+button.rppl-drawer-close {
+  width: 36px;
+  height: 36px;
+}
+
+button.rppl-bell-button:hover,
+button.rppl-drawer-close:hover {
+  color: #204b89;
+  background: #edf3fb;
+  border-color: #a8bdd9;
+}
+
+.rppl-bell-button:focus-visible,
+.rppl-drawer-close:focus-visible,
+.rppl-drawer-ticket-link:focus-visible,
+.rppl-ticket-drawer-footer a:focus-visible {
+  outline: 3px solid #477ac0;
+  outline-offset: 2px;
+}
+
+/* Right-hand notification drawer */
+dialog.rppl-ticket-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  box-sizing: border-box;
+  width: min(400px, 100vw);
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #192f4c;
+  background: #ffffff;
+  border: 0;
+  border-inline-start: 1px solid #d6dfeb;
+  border-radius: 0;
+  box-shadow: -12px 0 38px rgb(24 45 75 / 16%);
+}
+
+dialog.rppl-ticket-drawer:not([open]) {
+  display: none;
+}
+
+dialog.rppl-ticket-drawer::backdrop {
+  background: rgb(18 34 56 / 32%);
+}
+
+.rppl-ticket-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.rppl-ticket-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  gap: 16px;
+  padding: 22px 20px;
+  background: #f3f6fb;
+  border-bottom: 1px solid #dae3ef;
+}
+
+.rppl-ticket-drawer-heading h2 {
+  margin: 0;
+  color: #192f4c;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.rppl-ticket-drawer-heading p {
+  margin: 4px 0 0;
+  color: #536780;
+  font-size: 0.85rem;
+}
+
+.rppl-ticket-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rppl-drawer-ticket-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rppl-drawer-ticket-list li + li {
+  border-top: 1px solid #e1e8f0;
+}
+
+a.rppl-drawer-ticket-link {
+  display: grid;
+  gap: 5px;
+  padding: 16px 20px;
+  color: #192f4c;
+  background: #ffffff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.rppl-drawer-ticket-link:hover {
+  background: #f2f6fc;
+}
+
+a.rppl-drawer-ticket-link:focus-visible {
+  outline-offset: -3px;
+}
+
+.rppl-drawer-ticket-number {
+  color: #345c94;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rppl-drawer-ticket-subject {
+  color: #192f4c;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.rppl-drawer-ticket-meta {
+  color: #566980;
+  font-size: 0.82rem;
+}
+
+.rppl-drawer-message,
+.rppl-drawer-error {
+  margin: 18px 20px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.rppl-drawer-message {
+  color: #536780;
+}
+
+.rppl-drawer-error {
+  color: #903a30;
+}
+
+.rppl-ticket-drawer-footer {
+  flex: 0 0 auto;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-top: 1px solid #dae3ef;
+}
+
+.rppl-ticket-drawer-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #244f91;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rppl-ticket-drawer-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.rppl-ticket-drawer[open] {
+    animation: rppl-ticket-drawer-enter 180ms ease-out;
+  }
+
+  @keyframes rppl-ticket-drawer-enter {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+}

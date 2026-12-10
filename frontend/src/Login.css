@@ -1,0 +1,708 @@
+
+/* =========================================
+   RPPL LOGIN – PREMIUM ENTERPRISE DESIGN
+   ========================================= */
+
+.rppl-login,
+.rppl-login * {
+  box-sizing: border-box;
+}
+
+.rppl-login {
+  --rppl-ink: #142f29;
+  --rppl-muted: #64766f;
+  --rppl-green: #12634e;
+  --rppl-green-dark: #0c493a;
+  --rppl-green-light: #e8f3ed;
+  --rppl-border: #dce6df;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(380px, 0.88fr);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  overflow: hidden;
+
+  background: #f7f9f6;
+  color: var(--rppl-ink);
+
+  font-family: "Segoe UI", Inter, Arial, sans-serif;
+  text-align: left;
+}
+
+/* =========================================
+   LEFT INTRODUCTION PANEL
+   ========================================= */
+
+.rppl-intro {
+  position: relative;
+  display: grid;
+  align-items: center;
+
+  min-width: 0;
+  padding: clamp(40px, 6vw, 100px);
+
+  border-right: 1px solid #d5e2d9;
+
+  background-color: #eaf2eb;
+
+  background-image:
+    linear-gradient(
+      to right,
+      rgb(35 94 67 / 5%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(35 94 67 / 5%) 1px,
+      transparent 1px
+    );
+
+  background-size: 38px 38px;
+}
+
+.rppl-intro::before {
+  content: "";
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  right: -180px;
+  bottom: -190px;
+
+  border: 1px solid rgb(18 99 78 / 9%);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgb(18 99 78 / 3%),
+    0 0 0 70px rgb(18 99 78 / 2%);
+
+  pointer-events: none;
+}
+
+.rppl-intro-inner {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 590px;
+
+  margin-inline: auto;
+}
+
+/* Company branding */
+
+.rppl-company {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: var(--rppl-ink);
+
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.rppl-company-icon,
+.rppl-lock-icon {
+  display: inline-grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+}
+
+.rppl-company-icon {
+  background: linear-gradient(
+    145deg,
+    #1b5947,
+    #103b30
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 7px 18px rgb(16 59 48 / 18%);
+}
+
+/* Main heading */
+
+.rppl-intro h1 {
+  max-width: 10ch;
+
+  margin: clamp(38px, 5vw, 76px) 0 22px;
+
+  color: var(--rppl-ink);
+
+  font-size: clamp(3.2rem, 5.8vw, 5.8rem);
+  font-weight: 750;
+
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.rppl-intro-copy {
+  max-width: 45ch;
+
+  margin: 0;
+
+  color: var(--rppl-muted);
+
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+/* Benefits */
+
+.rppl-benefits {
+  display: grid;
+  gap: 25px;
+
+  margin-top: 42px;
+  padding-top: 30px;
+
+  border-top: 1px solid #cbd9ce;
+}
+
+.rppl-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.rppl-benefit > svg {
+  flex: 0 0 auto;
+
+  margin-top: 3px;
+
+  color: var(--rppl-green);
+}
+
+.rppl-benefit h2 {
+  margin: 0 0 6px;
+
+  color: var(--rppl-ink);
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rppl-benefit p {
+  max-width: 46ch;
+
+  margin: 0;
+
+  color: var(--rppl-muted);
+
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   RIGHT SIGN-IN PANEL
+   ========================================= */
+
+.rppl-signin {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  min-width: 0;
+  padding: clamp(28px, 5vw, 76px);
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      #edf5ef 0,
+      transparent 38%
+    ),
+    #f8faf8;
+}
+
+/* Login card */
+
+.rppl-login-card {
+  width: 100%;
+  max-width: 450px;
+
+  padding: clamp(28px, 3.5vw, 46px);
+
+  border: 1px solid #e1e9e3;
+  border-radius: 24px;
+
+  background: rgb(255 255 255 / 96%);
+
+  box-shadow:
+    0 24px 65px rgb(29 59 42 / 8%),
+    0 4px 14px rgb(29 59 42 / 3%);
+
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.rppl-login-card:hover {
+  box-shadow:
+    0 28px 75px rgb(29 59 42 / 11%),
+    0 5px 18px rgb(29 59 42 / 4%);
+}
+
+/* Lock icon */
+
+.rppl-lock-icon {
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid #d8e9dd;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    #edf7f0,
+    #e2f0e6
+  );
+
+  color: var(--rppl-green);
+}
+
+/* Login heading */
+
+.rppl-login-card h2 {
+  margin: 24px 0 10px;
+
+  color: var(--rppl-ink);
+
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+  font-weight: 750;
+
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.rppl-form-intro {
+  margin: 0;
+
+  color: var(--rppl-muted);
+
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   LOGIN FORM
+   ========================================= */
+
+.rppl-login-form {
+  display: grid;
+  gap: 22px;
+
+  margin-top: 32px;
+}
+
+.rppl-field {
+  display: grid;
+  gap: 9px;
+
+  min-width: 0;
+}
+
+.rppl-field label {
+  margin: 0;
+
+  color: #263e35;
+
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+/* Input fields */
+
+.rppl-field input {
+  width: 100%;
+  min-width: 0;
+  height: 51px;
+
+  margin: 0;
+  padding: 0 15px;
+
+  border: 1px solid #cbd9d0;
+  border-radius: 10px;
+
+  outline: none;
+
+  background: #ffffff;
+  color: var(--rppl-ink);
+
+  font-family: inherit;
+  font-size: 0.96rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.rppl-field input::placeholder {
+  color: #9aa9a0;
+  font-size: 0.9rem;
+}
+
+.rppl-field input:hover {
+  border-color: #9bb9a7;
+}
+
+.rppl-field input:focus {
+  border-color: var(--rppl-green);
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 4px rgb(18 99 78 / 10%);
+}
+
+/* Password label */
+
+.rppl-password-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.rppl-password-label a {
+  color: var(--rppl-green);
+
+  font-size: 0.86rem;
+  font-weight: 650;
+
+  text-decoration: none;
+  text-underline-offset: 4px;
+
+  transition: color 0.2s ease;
+}
+
+.rppl-password-label a:hover {
+  color: var(--rppl-green-dark);
+  text-decoration: underline;
+}
+
+/* Password wrapper */
+
+.rppl-password-input {
+  position: relative;
+  width: 100%;
+}
+
+.rppl-password-input input {
+  padding-right: 52px;
+}
+
+/* Password visibility button */
+
+.rppl-eye-button {
+  position: absolute;
+
+  top: 3px;
+  right: 3px;
+
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #72867c;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.rppl-eye-button:hover {
+  background: #edf5ef;
+  color: var(--rppl-green);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+   ========================================= */
+
+.rppl-submit {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 51px;
+
+  padding: 12px 18px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #16745a,
+    #10523f
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 16px rgb(18 99 78 / 17%);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.rppl-submit:hover:enabled {
+  background: linear-gradient(
+    135deg,
+    #105e49,
+    #0b4234
+  );
+
+  box-shadow: 0 9px 22px rgb(18 99 78 / 25%);
+
+  transform: translateY(-2px);
+}
+
+.rppl-submit:active:enabled {
+  transform: translateY(0);
+}
+
+.rppl-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  box-shadow: none;
+}
+
+/* =========================================
+   ERROR MESSAGE
+   ========================================= */
+
+.rppl-login-error {
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid #f4d0c9;
+  border-radius: 10px;
+
+  background: #fff3f0;
+  color: #a23c2e;
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.rppl-login-footer {
+  margin: 28px 0 0;
+  padding-top: 19px;
+
+  border-top: 1px solid #e8eee9;
+
+  color: #829088;
+
+  font-size: 0.81rem;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.rppl-login :is(input, button, a):focus-visible {
+  outline: 3px solid #55a486;
+  outline-offset: 3px;
+}
+
+.rppl-login button,
+.rppl-login a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .rppl-login {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(350px, 0.95fr);
+  }
+
+  .rppl-intro {
+    padding: 38px;
+  }
+
+  .rppl-intro h1 {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .rppl-signin {
+    padding: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 760px) {
+  .rppl-login {
+    grid-template-columns: 1fr;
+    align-content: start;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  .rppl-intro {
+    min-height: auto;
+
+    padding: 26px 24px 30px;
+
+    border-right: 0;
+    border-bottom: 1px solid var(--rppl-border);
+  }
+
+  .rppl-intro-inner {
+    max-width: 500px;
+  }
+
+  .rppl-company {
+    font-size: 0.95rem;
+  }
+
+  .rppl-company-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rppl-intro h1 {
+    max-width: 12ch;
+
+    margin: 27px 0 12px;
+
+    font-size: clamp(2.3rem, 9vw, 3.5rem);
+  }
+
+  .rppl-intro-copy {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .rppl-benefits {
+    display: none;
+  }
+
+  .rppl-intro::before {
+    width: 230px;
+    height: 230px;
+
+    right: -120px;
+    bottom: -120px;
+  }
+
+  .rppl-signin {
+    min-width: 0;
+
+    padding: 30px 18px 40px;
+  }
+
+  .rppl-login-card {
+    max-width: 480px;
+
+    padding: 29px 24px;
+
+    border-radius: 19px;
+  }
+
+  .rppl-login-card h2 {
+    margin-top: 20px;
+    font-size: 1.8rem;
+  }
+
+  .rppl-login-form {
+    gap: 19px;
+    margin-top: 26px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+  .rppl-intro {
+    padding: 22px 18px;
+  }
+
+  .rppl-signin {
+    padding: 24px 13px 30px;
+  }
+
+  .rppl-login-card {
+    padding: 24px 19px;
+  }
+
+  .rppl-intro h1 {
+    font-size: 2.2rem;
+  }
+
+  .rppl-password-label a {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rppl-login *,
+  .rppl-login *::before,
+  .rppl-login *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
