@@ -1,7 +1,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Download, Search, Filter } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import api, { errorMessage } from "../api";
 
 const PAGE_SIZE = 20;
@@ -19,7 +19,8 @@ const TICKET_COLUMNS = [
   { header: "Created Date", key: "created_at", width: 28 },
 ];
 
-// Format date in Indian Standard Time.
+const PRIORITIES = ["Critical", "High", "Medium", "Low"];
+
 function formatCreatedDate(value) {
   if (!value) return "—";
 
@@ -38,7 +39,6 @@ function formatCreatedDate(value) {
       });
 }
 
-// Convert backend timestamp to Excel IST.
 function toExcelIndiaTime(value) {
   if (!value) return null;
 
@@ -59,7 +59,6 @@ function toExcelIndiaTime(value) {
   return new Date(instant + IST_OFFSET_MS);
 }
 
-// Display ticket data only. No editing.
 function ticketCell(ticket, key) {
   if (key === "created_at") {
     return formatCreatedDate(ticket.created_at);
@@ -88,7 +87,6 @@ function ticketCell(ticket, key) {
   return ticket[key] ?? "";
 }
 
-// Fetch tickets with read-only filters.
 async function getTicketsPage(filters, page) {
   const response = await api.get("/tickets", {
     params: {
@@ -101,7 +99,6 @@ async function getTicketsPage(filters, page) {
   return response.data;
 }
 
-// Fetch all filtered tickets for Excel.
 async function getTicketsForExport(filters) {
   const firstPage = await getTicketsPage(filters, 1);
 
@@ -128,12 +125,10 @@ async function getTicketsForExport(filters) {
   return tickets;
 }
 
-// Download Excel.
 async function downloadTicketsExcel(tickets) {
   const { default: ExcelJS } = await import("exceljs");
 
   const workbook = new ExcelJS.Workbook();
-
   const sheet = workbook.addWorksheet("Tickets");
 
   sheet.columns = TICKET_COLUMNS.map((column) => ({
@@ -155,7 +150,6 @@ async function downloadTicketsExcel(tickets) {
     "dd-mm-yyyy hh:mm:ss AM/PM";
 
   sheet.getRow(1).font = { bold: true };
-
   sheet.views = [{ state: "frozen", ySplit: 1 }];
 
   sheet.autoFilter = {
@@ -177,7 +171,6 @@ async function downloadTicketsExcel(tickets) {
     .slice(0, 10);
 
   const url = URL.createObjectURL(blob);
-
   const link = document.createElement("a");
 
   link.href = url;
@@ -193,11 +186,16 @@ async function downloadTicketsExcel(tickets) {
 export default function Tickets() {
   const [params] = useSearchParams();
 
-  // Status and category come from sidebar URL.
   const status = params.get("status") || "";
   const category = params.get("category") || "";
 
   const [search, setSearch] = useState("");
+  const [priority, setPriority] = useState("");
+  const [departmentId, setDepartmentId] = useState("");
+
+  const [departments, setDepartments] = useState([]);
+  const [departmentError, setDepartmentError] = useState("");
+
   const [page, setPage] = useState(1);
 
   const [data, setData] = useState({
@@ -215,28 +213,63 @@ export default function Tickets() {
 
   const detailsDialog = useRef(null);
 
-  // Reset page when filters change.
+  const activeFilters = {
+    status,
+    category,
+    priority,
+    department_id: departmentId || undefined,
+    search: search.trim(),
+  };
+
+  // Load departments
+  useEffect(() => {
+    let active = true;
+
+    async function loadDepartments() {
+      try {
+        const response = await api.get("/departments");
+
+        if (active) {
+          setDepartments(response.data || []);
+          setDepartmentError("");
+        }
+      } catch (err) {
+        if (active) {
+          setDepartmentError(errorMessage(err));
+        }
+      }
+    }
+
+    loadDepartments();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Reset pagination when filters change
   useEffect(() => {
     setPage(1);
     setExportMessage("");
-  }, [status, category, search]);
+  }, [status, category, search, priority, departmentId]);
 
-  // Fetch tickets based on sidebar-selected status.
+  // Fetch filtered tickets
   useEffect(() => {
     let active = true;
+
+    const filters = {
+      status,
+      category,
+      priority,
+      department_id: departmentId || undefined,
+      search: search.trim(),
+    };
 
     const timeout = window.setTimeout(async () => {
       setLoading(true);
 
       try {
-        const result = await getTicketsPage(
-          {
-            status,
-            category,
-            search: search.trim(),
-          },
-          page
-        );
+        const result = await getTicketsPage(filters, page);
 
         if (active) {
           setData(result);
@@ -257,9 +290,9 @@ export default function Tickets() {
       active = false;
       window.clearTimeout(timeout);
     };
-  }, [status, category, search, page]);
+  }, [status, category, search, priority, departmentId, page]);
 
-  // Open ticket details dialog.
+  // Open ticket details
   useEffect(() => {
     const dialog = detailsDialog.current;
 
@@ -268,7 +301,7 @@ export default function Tickets() {
     }
   }, [selectedTicket]);
 
-  // Export currently displayed filter results.
+  // Export filtered tickets
   async function handleExport() {
     if (exporting) return;
 
@@ -276,11 +309,7 @@ export default function Tickets() {
     setExportMessage("");
 
     try {
-      const tickets = await getTicketsForExport({
-        status,
-        category,
-        search: search.trim(),
-      });
+      const tickets = await getTicketsForExport(activeFilters);
 
       if (tickets.length === 0) {
         setExportMessage(
@@ -305,9 +334,11 @@ export default function Tickets() {
     }
   }
 
-  // Clear search only. Status remains controlled by sidebar.
-  function handleClearSearch() {
+  // Clear manually selected filters
+  function handleClearFilters() {
     setSearch("");
+    setPriority("");
+    setDepartmentId("");
     setPage(1);
     setExportMessage("");
   }
@@ -317,19 +348,18 @@ export default function Tickets() {
     Math.ceil(data.total / PAGE_SIZE)
   );
 
+  const selectedDepartment = departments.find(
+    (department) => String(department.id) === departmentId
+  );
+
   return (
     <div className="tickets-page">
 
       {/* PAGE HEADING */}
       <div className="page-heading">
         <div>
-          <h1>
-            {category || status || "All Tickets"}
-          </h1>
-
-          <p>
-            Manage incoming departmental support requests
-          </p>
+          <h1>{category || status || "All Tickets"}</h1>
+          <p>Manage incoming departmental support requests</p>
         </div>
       </div>
 
@@ -353,10 +383,8 @@ export default function Tickets() {
             />
           </div>
 
-          {/* READ-ONLY STATUS FIELD */}
+          {/* STATUS */}
           <div className="tickets-status-filter">
-            <Filter size={17} aria-hidden="true" />
-
             <input
               type="text"
               className="status-readonly"
@@ -366,29 +394,69 @@ export default function Tickets() {
             />
           </div>
 
-          {/* CLEAR SEARCH */}
-          {search && (
-            <button
-              type="button"
-              className="tickets-clear-filter"
-              onClick={handleClearSearch}
+          {/* PRIORITY */}
+          <div className="tickets-dropdown-filter">
+            <select
+              aria-label="Filter by priority"
+              value={priority}
+              onChange={(event) => setPriority(event.target.value)}
             >
-              Clear Search
-            </button>
-          )}
+              <option value="">All Priorities</option>
 
-          {/* EXCEL EXPORT */}
-          <div className="pagination tickets-export-action">
+              {PRIORITIES.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* DEPARTMENT */}
+          <div className="tickets-dropdown-filter">
+            <select
+              aria-label="Filter by department"
+              value={departmentId}
+              onChange={(event) =>
+                setDepartmentId(event.target.value)
+              }
+            >
+              <option value="">All Departments</option>
+
+              {departments.map((department) => (
+                <option
+                  key={department.id}
+                  value={department.id}
+                >
+                  {department.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* TOP-RIGHT ACTION BUTTONS */}
+          <div className="tickets-filter-actions">
+
+            {(search || priority || departmentId) && (
+              <button
+                type="button"
+                className="tickets-clear-filter"
+                onClick={handleClearFilters}
+              >
+                Clear Filters
+              </button>
+            )}
+
             <button
               type="button"
+              className="tickets-export-btn"
               onClick={handleExport}
               disabled={exporting || loading}
               aria-busy={exporting}
             >
               <Download size={16} aria-hidden="true" />
-
               {exporting ? "Exporting..." : "Export Excel"}
             </button>
+
           </div>
         </div>
 
@@ -405,14 +473,29 @@ export default function Tickets() {
           )}
 
           <span>
+            Priority: <strong>{priority || "All Priorities"}</strong>
+          </span>
+
+          <span>
+            Department:{" "}
+            <strong>
+              {selectedDepartment?.name || "All Departments"}
+            </strong>
+          </span>
+
+          <span>
             Total Tickets: <strong>{data.total}</strong>
           </span>
         </div>
 
-        {exportMessage && (
-          <p role="status">
-            {exportMessage}
+        {departmentError && (
+          <p className="error" role="alert">
+            Could not load departments: {departmentError}
           </p>
+        )}
+
+        {exportMessage && (
+          <p role="status">{exportMessage}</p>
         )}
       </section>
 
@@ -436,7 +519,6 @@ export default function Tickets() {
                     {column.header}
                   </th>
                 ))}
-
                 <th scope="col">Action</th>
               </tr>
             </thead>
@@ -520,7 +602,6 @@ export default function Tickets() {
                 <h2 id="ticket-details-title">
                   Ticket {selectedTicket.ticket_number}
                 </h2>
-
                 <p>{selectedTicket.subject}</p>
               </div>
             </div>
@@ -538,7 +619,6 @@ export default function Tickets() {
                   {TICKET_COLUMNS.map((column) => (
                     <tr key={column.key}>
                       <td>{column.header}</td>
-
                       <td>
                         {ticketCell(selectedTicket, column.key) ||
                           (column.key === "agent_name"

@@ -1,0 +1,452 @@
+/* EMAIL AND HISTORY */
+.email-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.8;
+  padding: 20px;
+  background: rgba(229, 237, 249, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.timeline-item {
+  border-left: 2px solid #294ca5;
+  padding: 12px 18px;
+  margin: 15px 0;
+  background: rgba(52, 73, 108, 0.02);
+  border-radius: 0 12px 12px 0;
+}
+
+.timeline-item p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.notice,
+.error {
+  padding: 14px 18px;
+  margin: 15px 0;
+  border-radius: 11px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.notice {
+  background: rgba(44, 74, 157, 0.1);
+  color: #1c355a;
+  border: 1px solid rgba(44, 74, 157, 0.25);
+}
+
+.error {
+  background: rgba(244, 63, 94, 0.12);
+  color: #702633;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+/* AUTHENTICATION */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 38px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.auth-card form {
+  text-align: left;
+}
+
+.brand-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(44, 74, 157, 0.28),
+    rgba(126, 91, 135, 0.2)
+  );
+  border: 1px solid rgba(97, 116, 149, 0.35);
+  color: #1c355a;
+  box-shadow: 0 12px 28px rgba(44, 74, 157, 0.2);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 45px;
+}
+
+.icon-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #43526a;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  margin-top: 13px;
+}
+
+.auth-footer {
+  margin: 24px 0 0;
+}
+
+/* FEEDBACK */
+.feedback-card {
+  max-width: 500px;
+}
+
+.rating-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  padding: 15px 0;
+}
+
+.rating-buttons button {
+  background: none;
+  border: none;
+  padding: 3px;
+}
+
+.stars {
+  color: #704319;
+  font-size: 24px;
+}
+
+.success-content {
+  color: #244496;
+  padding: 25px 0;
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* RESPONSIVE */
+@media (min-width: 1500px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-width: 224px;
+  }
+
+  .main-content {
+    padding: 6px 8px 18px 0;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .sidebar {
+    position: relative;
+    top: 0;
+    height: auto;
+    max-height: 300px;
+    border-radius: 18px;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
+  .page-heading,
+  .topbar,
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+}
+
+/* RPPL employee login */
+.rppl-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(28px, 6vw, 96px);
+}
+
+.rppl-intro-inner {
+  max-width: 580px;
+}
+
+.rppl-company,
+.rppl-benefit,
+.rppl-password-label {
+  display: flex;
+  gap: 14px;
+}
+
+.rppl-company {
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.rppl-company-icon,
+.rppl-lock-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: #152f56;
+  background: rgb(43 69 109 / 12%);
+  border: 1px solid rgb(48 76 117 / 28%);
+}
+
+.rppl-intro h1 {
+  margin: clamp(30px, 4vw, 58px) 0 18px;
+  font-size: clamp(2.75rem, 5.7vw, 5.3rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+.rppl-intro-copy,
+.rppl-benefit p,
+.rppl-form-intro,
+.rppl-login-footer {
+  color: #443e48;
+  line-height: 1.6;
+}
+
+.rppl-intro-copy {
+  max-width: 46ch;
+  font-size: 1.12rem;
+}
+
+.rppl-benefits {
+  display: grid;
+  gap: 22px;
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.rppl-benefit > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #152f56;
+}
+
+.rppl-benefit h2 {
+  margin: 0 0 5px;
+  font-size: 1.03rem;
+}
+
+.rppl-benefit p {
+  max-width: 48ch;
+  font-size: .94rem;
+}
+
+.rppl-signin {
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+}
+
+.rppl-login-card {
+  padding: clamp(24px, 3vw, 46px);
+  border: 1px solid var(--border);
+  border-top-color: var(--border-top);
+  border-radius: 24px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgb(46 38 39 / 26%);
+}
+
+.rppl-login-card h2 {
+  margin: 22px 0 8px;
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  letter-spacing: -.035em;
+}
+
+.rppl-login-form,
+.rppl-field {
+  display: grid;
+}
+
+.rppl-login-form {
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.rppl-field {
+  gap: 8px;
+  min-width: 0;
+}
+
+.rppl-field label {
+  margin: 0;
+  color: var(--text);
+}
+
+.rppl-field input {
+  width: 100%;
+  height: 48px;
+  margin: 0;
+}
+
+.rppl-password-label {
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.rppl-password-label a {
+  font-size: .875rem;
+}
+
+.rppl-password-input {
+  position: relative;
+}
+
+.rppl-password-input input {
+  padding-right: 48px;
+}
+
+.rppl-eye-button {
+  position: absolute;
+  inset: 2px 2px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: #393843;
+  background: transparent;
+}
+
+.rppl-submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #244496;
+  color: #e4edff;
+  font-weight: 700;
+}
+
+.rppl-submit:hover:enabled {
+  background: #152f56;
+}
+
+.rppl-login :is(input, button, a):focus-visible {
+  outline: 2px solid #152f56;
+  outline-offset: 3px;
+}
+
+.rppl-login-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1c5b9;
+  color: #702238;
+}
+
+.rppl-login-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: .82rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .rppl-login {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 24px;
+    max-width: 500px;
+    padding: 28px 18px;
+  }
+
+  .rppl-intro h1 {
+    margin-top: 20px;
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .rppl-intro-copy {
+    font-size: 1rem;
+  }
+
+  .rppl-benefits {
+    display: none;
+  }
+
+  .rppl-signin {
+    max-width: none;
+  }
+}
+
+
+

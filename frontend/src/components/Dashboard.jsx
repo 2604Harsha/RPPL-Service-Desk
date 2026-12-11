@@ -1,221 +1,58 @@
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
 
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-  AlertTriangle,
-  Archive,
-  CheckCircle,
-  Clock,
-  Mail,
-  RefreshCw,
-  Star,
   Ticket,
+  Clock,
+  CheckCircle,
+  PauseCircle,
+  RefreshCw,
+  AlertCircle,
+  CalendarDays,
+  ArrowRight,
+  Activity,
+  Eye,
+  BarChart3,
 } from "lucide-react";
 
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-import TicketNotificationBar from "../components/TicketNotificationBar";
 import api, { errorMessage } from "../api";
 
 const REFRESH_INTERVAL_MS = 15000;
 
-const COLORS = [
-  "#38bdf8",
-  "#818cf8",
-  "#2dd4bf",
-  "#fbbf24",
-  "#fb7185",
-  "#a78bfa",
+const cards = [
+  { key: "new", label: "New Tickets", color: "blue", icon: Ticket },
+  { key: "assigned", label: "Assigned", color: "purple", icon: Activity },
+  { key: "in_progress", label: "In Progress", color: "cyan", icon: Clock },
+  {
+    key: "pending_user",
+    label: "Pending User",
+    color: "orange",
+    icon: AlertCircle,
+  },
+  { key: "on_hold", label: "On Hold", color: "yellow", icon: PauseCircle },
+  { key: "resolved", label: "Resolved", color: "green", icon: CheckCircle },
+  { key: "closed", label: "Closed", color: "gray", icon: CheckCircle },
+  { key: "reopened", label: "Reopened", color: "red", icon: RefreshCw },
 ];
 
-const indiaDateFormatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
+const statusLabels = {
+  new: "New",
+  assigned: "Assigned",
+  in_progress: "In Progress",
+  pending_user: "Pending User",
+  on_hold: "On Hold",
+  resolved: "Resolved",
+  closed: "Closed",
+  reopened: "Reopened",
+};
 
-const indiaTimeFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: true,
-});
+function formatDate(value) {
+  if (!value) return "—";
 
-const chartDateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "UTC",
-  day: "numeric",
-  month: "short",
-});
-
-function getIndiaDateKey(date) {
-  const [day, month, year] = indiaDateFormatter.format(date).split("/");
-  return `${year}-${month}-${day}`;
-}
-
-function formatChartDate(dateKey) {
-  return chartDateFormatter.format(new Date(`${dateKey}T00:00:00Z`));
-}
-
-function buildDailyTicketChart(data) {
-  const today = new Date();
-  const counts = new Map();
-
-  for (let daysAgo = 6; daysAgo >= 0; daysAgo -= 1) {
-    const day = new Date(today);
-    day.setUTCDate(day.getUTCDate() - daysAgo);
-    counts.set(getIndiaDateKey(day), 0);
-  }
-
-  const hasDailyTotals = Array.isArray(data.daily_chart);
-
-  if (hasDailyTotals) {
-    for (const row of data.daily_chart) {
-      if (!counts.has(row.date)) continue;
-
-      const value = Number(row.tickets);
-
-      if (row.tickets == null || !Number.isInteger(value) || value < 0) {
-        return {
-          rows: [],
-          description: "Daily ticket totals are unavailable.",
-        };
-      }
-
-      counts.set(row.date, value);
-    }
-  } else {
-    for (const ticket of data.recent_tickets ?? []) {
-      const createdAt = ticket.created_at
-        ? new Date(ticket.created_at)
-        : null;
-
-      if (!createdAt || Number.isNaN(createdAt.getTime())) {
-        return {
-          rows: [],
-          description:
-            "Daily counts need a valid creation date for each recent ticket.",
-        };
-      }
-
-      const dateKey = getIndiaDateKey(createdAt);
-
-      if (counts.has(dateKey)) {
-        counts.set(dateKey, counts.get(dateKey) + 1);
-      }
-    }
-  }
-
-  const source = hasDailyTotals ? "Tickets received" : "Recent email tickets";
-
-  return {
-    rows: Array.from(counts, ([date, tickets]) => ({ date, tickets })),
-    description: `${source} per day · Last 7 days · India Standard Time`,
-  };
-}
-
-function formatResolutionAnswer(value) {
-  if (value === true) return "Yes";
-  if (value === false) return "No";
-  return "—";
-}
-
-function EmployeeFeedback({ feedback, total }) {
-  const hasFeedbackData = Array.isArray(feedback);
-
-  return (
-    <section className="glass panel" aria-labelledby="employee-feedback-title">
-      <div className="section-heading">
-        <h3 id="employee-feedback-title">Employee Feedback</h3>
-
-        {typeof total === "number" && (
-          <span>
-            {total} {total === 1 ? "response" : "responses"}
-          </span>
-        )}
-      </div>
-
-      {!hasFeedbackData ? (
-        <p role="alert">
-          Feedback data is unavailable. The dashboard API response is
-          missing recent_feedback.
-        </p>
-      ) : feedback.length === 0 ? (
-        <p>No employee feedback has been submitted for your tickets yet.</p>
-      ) : (
-        <>
-          {total > feedback.length && (
-            <p>Showing the latest {feedback.length} responses.</p>
-          )}
-
-          <div className="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Ticket ID</th>
-                  <th scope="col">Subject</th>
-                  <th scope="col">Employee rating</th>
-                  <th scope="col">Issue resolved?</th>
-                  <th scope="col">Employee comments</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {feedback.map((item) => (
-                  <tr key={item.id}>
-                    <td>
-                      <Link to={`/tickets/${item.ticket_id}`}>
-                        {item.ticket_number}
-                      </Link>
-                    </td>
-
-                    <td>{item.subject || "—"}</td>
-
-                    <td>
-                      {item.rating == null ? "—" : `${item.rating}/5`}
-                    </td>
-
-                    <td>{formatResolutionAnswer(item.issue_resolved)}</td>
-
-                    <td
-                      style={{
-                        maxWidth: "32rem",
-                        whiteSpace: "pre-wrap",
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      {item.comments?.trim() || "No comments provided"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
-    </section>
-  );
+  return new Date(value).toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
+  });
 }
 
 export default function Dashboard({
@@ -225,10 +62,8 @@ export default function Dashboard({
   user,
 }) {
   const [data, setData] = useState(null);
-  const [logs, setLogs] = useState([]);
-  const [dashboardError, setDashboardError] = useState("");
-  const [logsError, setLogsError] = useState("");
-  const [demoMessage, setDemoMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState("");
 
@@ -239,55 +74,38 @@ export default function Dashboard({
 
     const controller = new AbortController();
     activeRequest.current = controller;
+
     setRefreshing(true);
 
-    const config = {
-      signal: controller.signal,
-      params: { _t: Date.now() },
-    };
-
-    async function loadTicketData() {
-      try {
-        const response = await api.get("/dashboard", config);
-
-        if (controller.signal.aborted) return;
-
-        // One response updates the KPIs, charts, tickets and feedback table.
-        setData(response.data);
-        setDashboardError("");
-        setLastUpdated(indiaTimeFormatter.format(new Date()));
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setDashboardError(
-            `Dashboard refresh failed: ${errorMessage(err)}`
-          );
-        }
-      }
-    }
-
-    async function loadEmailLogs() {
-      try {
-        const response = await api.get("/email-logs", config);
-
-        if (controller.signal.aborted) return;
-
-        setLogs(response.data);
-        setLogsError("");
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setLogsError(
-            `Email logs refresh failed: ${errorMessage(err)}`
-          );
-        }
-      }
-    }
-
     try {
-      await Promise.all([loadTicketData(), loadEmailLogs()]);
+      const response = await api.get("/dashboard", {
+        signal: controller.signal,
+        params: { _t: Date.now() },
+      });
+
+      if (controller.signal.aborted) return;
+
+      setData(response.data);
+      setError("");
+
+      setLastUpdated(
+        new Date().toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        })
+      );
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        setError(errorMessage(err));
+      }
     } finally {
       if (activeRequest.current === controller) {
         activeRequest.current = null;
         setRefreshing(false);
+        setLoading(false);
       }
     }
   }, []);
@@ -308,406 +126,390 @@ export default function Dashboard({
     };
   }, [loadDashboard]);
 
-  async function createDemoTicket() {
-    setDemoMessage("");
-
-    try {
-      const response = await api.get("/departments");
-      const department = response.data.find(
-        (item) => item.code === departmentCode
-      );
-
-      if (!department?.email) {
-        setDemoMessage("No email address is configured for this department.");
-        return;
-      }
-
-      const isIT = departmentCode === "IT";
-
-      const created = await api.post("/demo/email", {
-        sender: user.email,
-        recipient: department.email,
-        subject: isIT
-          ? "Laptop Wi-Fi not working"
-          : "November payslip request",
-        body: isIT
-          ? "My laptop cannot connect to the office Wi-Fi. Please resolve the issue."
-          : "Please provide my November salary payslip.",
-      });
-
-      setDemoMessage(`Created: ${created.data.ticket_number}`);
-      await loadDashboard();
-    } catch (err) {
-      setDemoMessage(errorMessage(err));
-    }
-  }
-
-  const refreshButton = (
-    <button
-      type="button"
-      className="secondary-button"
-      onClick={() => void loadDashboard()}
-      disabled={refreshing}
-      aria-busy={refreshing}
-    >
-      <RefreshCw size={16} aria-hidden="true" />
-      {refreshing ? "Refreshing..." : "Refresh"}
-    </button>
-  );
-
-  if (!data) {
+  if (loading && !data) {
     return (
-      <div className="glass panel">
-        {dashboardError ? (
-          <>
-            <p className="error" role="alert">{dashboardError}</p>
-            {refreshButton}
-          </>
-        ) : (
-          <p role="status">Loading dashboard...</p>
-        )}
+      <div className="agent-loading">
+        Loading department dashboard...
       </div>
     );
   }
 
-  const dailyChart = buildDailyTicketChart(data);
-  const recentTickets = data.recent_tickets ?? [];
-  const statusChart = data.status_chart ?? [];
+  if (!data) {
+    return (
+      <div className="glass panel">
+        <p className="error" role="alert">
+          {error || "Unable to load dashboard."}
+        </p>
 
-  const cards = [
-    {
-      title: "Total Tickets",
-      value: data.total,
-      icon: Ticket,
-      color: "blue",
-    },
-    {
-      title: "New Email Tickets",
-      value: data.new,
-      icon: Mail,
-      color: "purple",
-    },
-    {
-      title: "Assigned Tickets",
-      value: data.assigned,
-      icon: Ticket,
-      color: "blue",
-    },
-    {
-      title: "In Progress",
-      value: data.in_progress,
-      icon: Clock,
-      color: "orange",
-    },
-    {
-      title: "Pending Tickets",
-      value: data.pending,
-      icon: Clock,
-      color: "purple",
-    },
-    {
-      title: "Resolved Tickets",
-      value: data.resolved,
-      icon: CheckCircle,
-      color: "green",
-    },
-    {
-      title: "Closed Tickets",
-      value: data.closed,
-      icon: Archive,
-      color: "green",
-    },
-    {
-      title: "SLA Breached",
-      value: data.sla_breached,
-      icon: AlertTriangle,
-      color: "red",
-    },
-    {
-      title: "Average Feedback",
-      value: data.average_rating == null ? "—" : `${data.average_rating}/5`,
-      icon: Star,
-      color: "orange",
-    },
-  ];
+        <button
+          className="secondary-button"
+          onClick={() => void loadDashboard()}
+        >
+          <RefreshCw size={16} /> Retry
+        </button>
+      </div>
+    );
+  }
+
+  const recentTickets = data.recent_tickets || [];
+  const statusChart = data.status_chart || [];
+
+  const firstName =
+    user?.full_name?.split(" ")[0] || "Manager";
 
   return (
-    <div className={`dashboard ${departmentCode.toLowerCase()}`}>
-      <div className="page-heading">
+    <div className="agent-dashboard department-manager-dashboard">
+
+      {/* WELCOME SECTION */}
+
+      <section className="agent-welcome">
         <div>
-          <h1>{title}</h1>
-          <p>{subtitle}</p>
+          <span className="agent-eyebrow">
+            DEPARTMENT MANAGER WORKSPACE
+          </span>
+
+          <h1>Welcome, {firstName}!</h1>
+
+          <p>
+            Monitor department tickets, track team performance,
+            manage progress, and monitor service-level targets.
+          </p>
+
+          <div className="agent-welcome-meta">
+            <span>{user?.department || title || "Department"}</span>
+            <span>•</span>
+            <span>
+              {user?.designation || "Department Manager"}
+            </span>
+          </div>
 
           {lastUpdated && (
-            <small>Dashboard last refreshed at {lastUpdated} IST</small>
+            <small className="manager-last-updated">
+              Last updated: {lastUpdated} IST
+            </small>
           )}
         </div>
 
-        <div className="button-group">
-          {refreshButton}
+        
+      </section>
 
+      {/* TICKET OVERVIEW */}
+
+      <div className="agent-section-heading">
+        <div>
+          <h2>Department Ticket Overview</h2>
+
+          <p>
+            Statistics of all tickets belonging to your department
+          </p>
+        </div>
+
+        <div className="manager-heading-actions">
           <button
             type="button"
-            className="primary-button"
-            onClick={createDemoTicket}
+            className="manager-refresh-button"
+            onClick={() => void loadDashboard()}
+            disabled={refreshing}
           >
-            <Mail size={17} aria-hidden="true" />
-            Demo Email
+            <RefreshCw
+              size={15}
+              className={refreshing ? "manager-spinning" : ""}
+            />
+            {refreshing ? "Refreshing..." : "Refresh"}
           </button>
+
+          <Link to="/tickets" className="agent-text-link">
+            View Department Tickets
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </div>
 
-      {dashboardError && (
-        <div className="error" role="alert">{dashboardError}</div>
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
       )}
 
-      {demoMessage && (
-        <div className="notice" role="status">{demoMessage}</div>
-      )}
+      {/* STATISTICS */}
 
-      <TicketNotificationBar
-        tickets={recentTickets}
-        error={Boolean(dashboardError)}
-      />
+      <section className="agent-stat-grid">
 
-      <div className="kpi-grid">
-        {cards.map(({ title: cardTitle, value, icon: Icon, color }) => (
-          <div className="glass kpi-card" key={cardTitle}>
-            <div className={`kpi-icon ${color}`}>
-              <Icon size={23} aria-hidden="true" />
-            </div>
-            <p>{cardTitle}</p>
-            <h2>{value}</h2>
+        <Link
+          to="/tickets"
+          className="agent-stat-card total-card"
+        >
+          <div className="agent-stat-top">
+            <span>Total Department Tickets</span>
+            <Ticket size={21} />
           </div>
+
+          <strong>{data.total ?? 0}</strong>
+
+          <small>
+            All department tickets
+            <ArrowRight size={12} />
+          </small>
+        </Link>
+
+        {cards.map(({ key, label, color, icon: Icon }) => (
+          <Link
+            to={`/tickets?status=${encodeURIComponent(statusLabels[key])}`}
+            className={`agent-stat-card ${color}`}
+            key={key}
+          >
+            <div className="agent-stat-top">
+              <span>{label}</span>
+              <Icon size={21} />
+            </div>
+
+            <strong>{data[key] ?? 0}</strong>
+
+            <small>
+              View department tickets
+              <ArrowRight size={12} />
+            </small>
+          </Link>
         ))}
-      </div>
 
-      <EmployeeFeedback
-        feedback={data.recent_feedback}
-        total={data.feedback_total}
-      />
+      </section>
 
-      <div className="charts-grid">
-        <div className="glass panel">
-          <h3>Daily Ticket Trend</h3>
-          <p>{dailyChart.description}</p>
+      {/* RECENT TICKETS AND QUICK ACCESS */}
 
-          {dailyChart.rows.length > 0 && (
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart
-                data={dailyChart.rows}
-                margin={{ top: 12, right: 16, bottom: 4, left: 0 }}
-              >
-                <CartesianGrid
-                  vertical={false}
-                  strokeDasharray="3 3"
-                  stroke="#dce4ed"
-                />
-                <XAxis
-                  dataKey="date"
-                  tickFormatter={formatChartDate}
-                  stroke="#546775"
-                  fontSize={12}
-                  minTickGap={8}
-                />
-                <YAxis
-                  allowDecimals={false}
-                  width={35}
-                  stroke="#546775"
-                />
-                <Tooltip labelFormatter={formatChartDate} />
-                <Bar
-                  dataKey="tickets"
-                  name="Tickets received"
-                  fill={COLORS[0]}
-                  radius={[6, 6, 0, 0]}
-                  maxBarSize={48}
-                  isAnimationActive={false}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          )}
-        </div>
+      <section className="agent-content-grid">
 
-        <div className="glass panel">
-          <h3>Monthly Ticket Trends</h3>
+        <div className="agent-panel">
 
-          <ResponsiveContainer width="100%" height={280}>
-            <AreaChart data={data.monthly_chart}>
-              <defs>
-                <linearGradient
-                  id="ticketGradient"
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity={0.6} />
-                  <stop offset="100%" stopColor="#38bdf8" stopOpacity={0} />
-                </linearGradient>
-              </defs>
+          <div className="agent-panel-heading">
+            <div>
+              <h3>Recent Department Tickets</h3>
 
-              <CartesianGrid strokeDasharray="3 3" stroke="#34465d" />
-              <XAxis dataKey="month" stroke="#9cb2ce" />
-              <YAxis allowDecimals={false} stroke="#9cb2ce" />
-              <Tooltip />
+              <p>
+                Latest tickets received by your department
+              </p>
+            </div>
 
-              <Area
-                type="monotone"
-                dataKey="tickets"
-                stroke="#38bdf8"
-                fill="url(#ticketGradient)"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+            <Link to="/tickets">
+              View All Tickets
+            </Link>
+          </div>
 
-        <div className="glass panel">
-          <h3>Ticket Status Distribution</h3>
+          <div className="agent-table-wrap">
+            <table className="agent-table">
 
-          <ResponsiveContainer width="100%" height={280}>
-            <PieChart>
-              <Pie
-                data={statusChart}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={55}
-                outerRadius={90}
-              >
-                {statusChart.map((item, index) => (
-                  <Cell
-                    key={item.name}
-                    fill={COLORS[index % COLORS.length]}
-                  />
-                ))}
-              </Pie>
-
-              <Tooltip />
-              <Legend />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="glass panel">
-          <h3>Category-wise Tickets</h3>
-
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data.category_chart} layout="vertical">
-              <CartesianGrid stroke="#34465d" strokeDasharray="3 3" />
-              <XAxis type="number" allowDecimals={false} stroke="#9cb2ce" />
-              <YAxis
-                type="category"
-                dataKey="name"
-                width={130}
-                stroke="#9cb2ce"
-                fontSize={11}
-              />
-              <Tooltip />
-              <Bar dataKey="value" fill="#2dd4bf" radius={[0, 6, 6, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="glass panel">
-          <h3>Priority Breakdown</h3>
-
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={data.priority_chart}>
-              <CartesianGrid stroke="#34465d" strokeDasharray="3 3" />
-              <XAxis dataKey="name" stroke="#9cb2ce" />
-              <YAxis allowDecimals={false} stroke="#9cb2ce" />
-              <Tooltip />
-              <Bar dataKey="value" fill="#818cf8" radius={[6, 6, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <section className="glass panel">
-        <div className="section-heading">
-          <h3>Recent Email Tickets</h3>
-          <Link to="/tickets">View All Tickets</Link>
-        </div>
-
-        <div className="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Ticket ID</th>
-                <th scope="col">Subject</th>
-                <th scope="col">Requester</th>
-                <th scope="col">Priority</th>
-                <th scope="col">Status</th>
-                <th scope="col">Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {recentTickets.map((ticket) => (
-                <tr key={ticket.id}>
-                  <td>{ticket.ticket_number}</td>
-                  <td>{ticket.subject}</td>
-                  <td>{ticket.requester_name}</td>
-
-                  <td>
-                    <span
-                      className={`priority ${ticket.priority?.toLowerCase() ?? ""}`}
-                    >
-                      {ticket.priority}
-                    </span>
-                  </td>
-
-                  <td>
-                    <span className="status">{ticket.status}</span>
-                  </td>
-
-                  <td>
-                    <Link to={`/tickets/${ticket.id}`}>View</Link>
-                  </td>
-                </tr>
-              ))}
-
-              {recentTickets.length === 0 && (
+              <thead>
                 <tr>
-                  <td colSpan={6}>No tickets received yet.</td>
+                  <th>Ticket ID</th>
+                  <th>Subject</th>
+                  <th>Requester</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Action</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                {recentTickets.map((ticket) => (
+                  <tr key={ticket.id}>
+
+                    <td className="agent-ticket-number">
+                      {ticket.ticket_number}
+                    </td>
+
+                    <td>{ticket.subject}</td>
+
+                    <td>
+                      {ticket.requester_name || "—"}
+                    </td>
+
+                    <td>
+                      <span
+                        className={`agent-priority ${String(
+                          ticket.priority || ""
+                        ).toLowerCase()}`}
+                      >
+                        {ticket.priority || "—"}
+                      </span>
+                    </td>
+
+                    <td>
+                      <span className="agent-status">
+                        {ticket.status}
+                      </span>
+                    </td>
+
+                    <td>
+                      {formatDate(ticket.created_at)}
+                    </td>
+
+                    <td>
+                      <Link
+                        to={`/tickets/${ticket.id}`}
+                        className="agent-view-link"
+                      >
+                        <Eye size={15} />
+                        View
+                      </Link>
+                    </td>
+
+                  </tr>
+                ))}
+
+                {recentTickets.length === 0 && (
+                  <tr>
+                    <td colSpan="7" className="agent-empty">
+                      No department tickets received yet.
+                    </td>
+                  </tr>
+                )}
+
+              </tbody>
+            </table>
+          </div>
+
         </div>
+
+        {/* QUICK ACCESS */}
+
+        <div className="agent-panel agent-quick-panel">
+
+          <h3>Quick Access</h3>
+
+          <p>Frequently used department manager tools</p>
+
+          <Link to="/tickets">
+            <span className="quick-icon blue">
+              <Ticket />
+            </span>
+
+            <span>
+              <strong>All Department Tickets</strong>
+              <small>View and monitor department tickets</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/ticket-calendar">
+            <span className="quick-icon purple">
+              <CalendarDays />
+            </span>
+
+            <span>
+              <strong>Ticket Calendar</strong>
+              <small>View ticket schedules</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/reports">
+            <span className="quick-icon green">
+              <BarChart3 />
+            </span>
+
+            <span>
+              <strong>Department Reports</strong>
+              <small>Monitor department performance</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+          <Link to="/sla-measurement">
+            <span className="quick-icon orange">
+              <Clock />
+            </span>
+
+            <span>
+              <strong>SLA Measurement</strong>
+              <small>Monitor department SLA targets</small>
+            </span>
+
+            <ArrowRight size={17} />
+          </Link>
+
+        </div>
+
       </section>
 
-      <section className="glass panel">
-        <h3>Email Delivery Logs</h3>
+      {/* STATUS SUMMARY AND SLA */}
 
-        {logsError && (
-          <p className="error" role="alert">{logsError}</p>
-        )}
+      <section className="agent-bottom-grid">
 
-        <div className="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Recipient</th>
-                <th scope="col">Subject</th>
-                <th scope="col">Status</th>
-                <th scope="col">Attempts</th>
-              </tr>
-            </thead>
+        <div className="agent-panel">
 
-            <tbody>
-              {logs.slice(0, 10).map((log) => (
-                <tr key={log.id}>
-                  <td>{log.recipient}</td>
-                  <td>{log.subject}</td>
-                  <td>{log.status}</td>
-                  <td>{log.attempts}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h3>Department Ticket Status Summary</h3>
+
+          <p>
+            Distribution of tickets across your department
+          </p>
+
+          {statusChart.map((item) => {
+
+            const percentage = data.total
+              ? Math.round((item.value / data.total) * 100)
+              : 0;
+
+            return (
+              <div
+                className="agent-progress-item"
+                key={item.name}
+              >
+
+                <div>
+                  <span>{item.name}</span>
+                  <strong>{item.value}</strong>
+                </div>
+
+                <div className="agent-progress-track">
+                  <div
+                    style={{
+                      width: `${percentage}%`,
+                    }}
+                  />
+                </div>
+
+              </div>
+            );
+          })}
+
+          {statusChart.length === 0 && (
+            <p>No ticket status information available.</p>
+          )}
+
         </div>
+
+        {/* SLA MONITORING */}
+
+        <div className="agent-panel agent-sla-panel">
+
+          <div className="agent-sla-icon">
+            <Clock size={26} />
+          </div>
+
+          <h3>Department SLA Monitoring</h3>
+
+          <p>
+            Tickets currently beyond their SLA deadline
+          </p>
+
+          <strong>
+            {data.sla_breached ?? 0}
+          </strong>
+
+          <span>Breached tickets</span>
+
+          <Link to="/sla-measurement">
+            View SLA Details
+            <ArrowRight size={15} />
+          </Link>
+
+        </div>
+
       </section>
+
     </div>
   );
 }

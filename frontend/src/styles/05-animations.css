@@ -1,0 +1,293 @@
+/* =========================================================
+   RPPL PREMIUM UI ANIMATION SYSTEM
+   Smooth transitions | Hover effects | Entrance animations
+   ========================================================= */
+
+/* Global smooth behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+.card,
+.panel,
+.sidebar,
+.topbar,
+.ticket-card,
+.kpi-card,
+.status-badge {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Page entrance */
+@keyframes rpplPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main,
+.main-content,
+.dashboard-content {
+  animation: rpplPageEnter 0.55s ease both;
+}
+
+/* Cards and dashboard panels */
+@keyframes rpplCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card,
+.panel,
+.kpi-card,
+.ticket-card,
+.dashboard-card {
+  animation: rpplCardEnter 0.5s ease both;
+}
+
+.card:hover,
+.panel:hover,
+.kpi-card:hover,
+.ticket-card:hover,
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(20, 45, 65, 0.12);
+}
+
+/* Sidebar entrance and navigation */
+@keyframes rpplSidebarEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sidebar {
+  animation: rpplSidebarEnter 0.45s ease both;
+}
+
+.sidebar a,
+.sidebar button,
+.sidebar li {
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.sidebar a:hover,
+.sidebar button:hover {
+  transform: translateX(4px);
+}
+
+.sidebar a:active,
+.sidebar button:active {
+  transform: scale(0.98);
+}
+
+/* Topbar */
+.topbar {
+  animation: rpplPageEnter 0.4s ease both;
+}
+
+/* Buttons */
+button,
+.btn,
+.primary-button,
+.secondary-button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(20, 45, 65, 0.14);
+}
+
+button:active,
+.btn:active,
+.primary-button:active,
+.secondary-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Table row hover */
+table tbody tr {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+table tbody tr:hover {
+  background-color: rgba(40, 100, 125, 0.055);
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(40, 115, 145, 0.13);
+}
+
+/* Status badges */
+.ticket-status,
+.status-badge {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ticket-status:hover,
+.status-badge:hover {
+  transform: translateY(-1px);
+}
+
+/* Dropdown menus */
+.dropdown-menu,
+.sidebar-submenu,
+select {
+  animation: rpplPageEnter 0.2s ease both;
+}
+
+/* Dialogs and modals */
+@keyframes rpplModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal,
+.dialog,
+.modal-content {
+  animation: rpplModalEnter 0.28s ease both;
+}
+
+/* Login page */
+@keyframes rpplLoginEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rppl-login {
+  animation: rpplLoginEnter 0.65s ease both;
+}
+
+/* Loading indicator */
+@keyframes rpplSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner,
+.loading-spinner {
+  animation: rpplSpin 0.8s linear infinite;
+}
+
+/* Notification entrance */
+@keyframes rpplNotificationEnter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.notification,
+.toast,
+.alert {
+  animation: rpplNotificationEnter 0.35s ease both;
+}
+
+/* Calendar interaction */
+.calendar-day,
+.calendar-cell {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.calendar-day:hover,
+.calendar-cell:hover {
+  transform: scale(1.04);
+}
+
+/* Focus accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #367f9c;
+  outline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

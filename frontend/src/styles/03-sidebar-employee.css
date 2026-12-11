@@ -1,0 +1,317 @@
+.sidebar {
+  overflow-y: auto;
+}
+
+.sidebar-dropdown {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.sidebar .sidebar-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-dropdown-chevron {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.sidebar-dropdown-toggle[aria-expanded="true"] .sidebar-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.sidebar-submenu:not([hidden]) {
+  display: grid;
+  gap: 2px;
+  margin-block: 3px 6px;
+  padding-inline-start: 14px;
+}
+
+.sidebar-submenu[hidden] {
+  display: none;
+}
+
+.sidebar-submenu .menu-link {
+  min-width: 0;
+  font-size: 0.9em;
+}
+
+.sidebar-submenu .menu-link svg {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-dropdown-chevron {
+    transition: none;
+  }
+}
+
+.requester-feedback {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.requester-feedback .requester-feedback-card {
+  width: min(100%, 560px);
+  margin: 0;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.requester-feedback-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: var(--primary);
+}
+
+.requester-feedback h1 {
+  margin: 0 0 18px;
+}
+
+.requester-ticket {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.requester-ticket small,
+.requester-ticket strong {
+  display: block;
+}
+
+.requester-ticket strong {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.requester-ticket p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.requester-feedback fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+}
+
+.requester-feedback legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.requester-feedback .requester-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.requester-feedback .requester-choice input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.requester-feedback .requester-choice:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.requester-feedback form > .primary-button {
+  margin-top: 16px;
+}
+.sidebar .sidebar-dropdown-toggle.active {
+  background: #f3b489;
+}
+
+.sidebar .sidebar-dropdown-toggle:hover:not(.active) {
+  background: #293b5b;
+}
+
+.sidebar :focus-visible {
+  outline-color: #ffc393;
+}
+
+/* Employee credentials, including saved Chrome logins */
+.rppl-field input {
+  color-scheme: light;
+  color: #000;
+  -webkit-text-fill-color: #000;
+  caret-color: #000;
+}
+
+/* Native calendar controls */
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"]) {
+  color-scheme: light;
+}
+
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-calendar-picker-indicator {
+  filter: brightness(0);
+  opacity: 1;
+}
+
+.rppl-login .rppl-company-logo {
+  display: block;
+  width: min(100%, 450px);
+  aspect-ratio: 5 / 1;
+  object-fit: cover;
+  object-position: center;
+  margin-bottom: 24px;
+  mix-blend-mode: multiply;
+}
+
+.sidebar .brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar .sidebar-logo-frame {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 5 / 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.sidebar .brand .sidebar-brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.28);
+  filter: url("#rithwik-sidebar-green");
+  mix-blend-mode: normal;
+}
+
+.employee-overview {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.employee-overview .employee-count-heading {
+  margin: 0;
+  color: #263548;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.employee-overview .employee-count-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.employee-overview .employee-count-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 104px;
+  padding: 16px 18px;
+  background: #f5f7fa;
+  border: 1px solid #cdd5df;
+  border-radius: 8px;
+  color: #233247;
+  text-decoration: none;
+}
+
+.employee-overview .employee-count-label {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.employee-overview .employee-count-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.employee-overview .employee-count-arrow {
+  display: none;
+}
+
+.employee-overview .employee-count-card:hover {
+  background: #edf2f7;
+  border-color: #8da2ba;
+}
+
+.employee-overview .employee-count-card:focus-visible {
+  outline: 2px solid #365f91;
+  outline-offset: 3px;
+}
+
+.employee-overview .employee-recent-tickets {
+  min-width: 0;
+}
+
+.employee-overview .employee-recent-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.employee-overview .employee-recent-heading a {
+  color: #365f91;
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+
+.employee-overview .table-wrapper {
+  overflow-x: auto;
+}
+
+@media (max-width: 1000px) {
+  .employee-overview .employee-count-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .employee-overview .employee-count-card {
+    min-height: 92px;
+    padding: 12px;
+  }
+
+  .employee-overview .employee-count-value {
+    font-size: 26px;
+  }
+}
+
+

@@ -679,11 +679,13 @@ def create_ticket(data: TicketCreate, user=Depends(require_employee), db: Sessio
     return serialize_ticket(db, ticket)
 
 
+
 @app.get("/api/tickets")
 def list_tickets(
     status: str = "",
     category: str = "",
     search: str = "",
+    priority: str = "",
     department_id: int | None = Query(default=None),
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
@@ -692,20 +694,38 @@ def list_tickets(
 ):
     query = scoped_tickets(db, user)
 
-    # Omitting department_id shows every department visible to this user.
+    # Department filter
     if department_id is not None:
-        query = query.filter(Ticket.department_id == department_id)
+        query = query.filter(
+            Ticket.department_id == department_id
+        )
 
+    # Status filter
     if status:
-        query = query.filter(Ticket.status == status)
+        query = query.filter(
+            Ticket.status == status
+        )
 
+    # Category filter
     if category:
-        query = query.filter(Ticket.category == category)
+        query = query.filter(
+            Ticket.category == category
+        )
 
+    # Priority filter
+    priority_text = priority.strip()
+
+    if priority_text:
+        query = query.filter(
+            Ticket.priority.ilike(priority_text)
+        )
+
+    # Search filter
     search_text = search.strip()
 
     if search_text:
         pattern = f"%{search_text}%"
+
         query = query.filter(
             or_(
                 Ticket.subject.ilike(pattern),
@@ -714,10 +734,16 @@ def list_tickets(
             )
         )
 
+    # Total count after applying all filters
     total = query.count()
 
+    # Pagination
     tickets = (
-        query.order_by(Ticket.created_at.desc(), Ticket.id.desc())
+        query
+        .order_by(
+            Ticket.created_at.desc(),
+            Ticket.id.desc()
+        )
         .offset((page - 1) * limit)
         .limit(limit)
         .all()

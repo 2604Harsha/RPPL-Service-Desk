@@ -1,0 +1,1345 @@
+/* TICKET FILTERS */
+.filter-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.filter-bar select {
+  max-width: 220px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding-left: 14px;
+  background: rgba(229, 237, 249, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--muted);
+  transition: border-color 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #294ca5;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: rgba(52, 73, 108, 0.04);
+  color: #1c355a;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: rgba(44, 74, 157, 0.14);
+  border-color: rgba(44, 74, 157, 0.35);
+}
+
+/* Search and status filter spacing */
+.filter-bar.tickets-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 12px;
+}
+
+.tickets-filter-bar > .search-box {
+  min-width: 0;
+}
+
+.tickets-filter-bar > select {
+  flex-shrink: 0;
+}
+
+/* Use the Tickets button style inside the Action column */
+.pagination.tickets-row-action {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.tickets-row-action button {
+  white-space: nowrap;
+}
+
+/* The existing glass and panel classes supply the card styling */
+dialog.ticket-details-dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 32px));
+  max-height: 85vh;
+  margin: auto;
+  overflow-y: auto;
+  color: var(--text);
+  font: inherit;
+}
+
+.ticket-details-dialog::backdrop {
+  background: rgba(20, 32, 57, 0.48);
+}
+
+.ticket-details-dialog .page-heading {
+  margin-bottom: 16px;
+}
+
+.ticket-details-dialog .page-heading h2,
+.ticket-details-dialog .pagination form {
+  margin: 0;
+}
+
+.ticket-details-dialog .page-heading p {
+  overflow-wrap: anywhere;
+}
+
+/* Fit the existing ticket table style inside the card */
+.ticket-details-dialog table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.ticket-details-dialog th:first-child {
+  width: 36%;
+}
+
+.ticket-details-dialog td,
+.ticket-details-dialog th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .filter-bar.tickets-filter-bar > .search-box,
+  .filter-bar.tickets-filter-bar > select {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .ticket-details-dialog .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+/* Space between the filter card and the ticket table card */
+.glass.panel.tickets-filter-panel {
+  margin-bottom: 20px;
+}
+
+/* Search and status inside the filter card */
+.tickets-filter-panel > .tickets-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 12px;
+  margin-bottom: 0;
+}
+
+.tickets-filter-bar > .search-box {
+  min-width: 0;
+}
+
+.tickets-filter-bar > select {
+  flex-shrink: 0;
+}
+
+/* View Details uses the existing Tickets button style */
+.pagination.tickets-row-action {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.tickets-row-action button {
+  white-space: nowrap;
+}
+
+/* View Details card */
+dialog.ticket-details-dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 32px));
+  max-height: 85vh;
+  margin: auto;
+  overflow-y: auto;
+  color: var(--text);
+  font: inherit;
+}
+
+.ticket-details-dialog::backdrop {
+  background: rgba(20, 32, 57, 0.48);
+}
+
+.ticket-details-dialog .page-heading {
+  margin-bottom: 16px;
+}
+
+.ticket-details-dialog .page-heading h2,
+.ticket-details-dialog .pagination form {
+  margin: 0;
+}
+
+.ticket-details-dialog .page-heading p {
+  overflow-wrap: anywhere;
+}
+
+.ticket-details-dialog table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.ticket-details-dialog th:first-child {
+  width: 36%;
+}
+
+.ticket-details-dialog td,
+.ticket-details-dialog th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .tickets-filter-bar > .search-box,
+  .tickets-filter-bar > select {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .ticket-details-dialog .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+.tickets-filter-bar > .tickets-export-action {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+}
+
+.tickets-export-action button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .tickets-filter-bar > .tickets-export-action {
+    width: 100%;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}
+
+.agent-table-wrap {
+  overflow-x: auto;
+}
+
+.agent-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  font-size: 12px;
+}
+
+.agent-table th {
+  background: #f3f7f6;
+  color: #71858b;
+  text-align: left;
+  padding: 13px 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agent-table td {
+  padding: 14px 11px;
+  border-bottom: 1px solid #edf1f0;
+  color: #526a72;
+}
+
+.agent-table td a {
+  color: #167b72;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.agent-ticket-number {
+  color: #227c74 !important;
+  font-weight: 750;
+}
+
+.agent-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #87979c !important;
+}
+
+.agent-priority,
+.agent-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #edf2f2;
+  color: #53696f;
+}
+
+.agent-priority.high {
+  color: #bd4b51;
+  background: #fff0ef;
+}
+
+.agent-priority.medium {
+  color: #a16e22;
+  background: #fff5e4;
+}
+
+.agent-priority.low {
+  color: #32836b;
+  background: #e8f6ef;
+}
+/* ================================
+   CREATE TICKET
+================================ */
+
+.create-ticket-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-ticket-heading {
+  margin-bottom: 25px;
+}
+
+.create-ticket-heading h1 {
+  margin: 0 0 8px;
+}
+
+.create-ticket-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+.create-ticket-form {
+  width: 100%;
+}
+
+.create-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.create-ticket-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+}
+
+.create-ticket-field span {
+  font-weight: 600;
+  color: #263750;
+  font-size: 14px;
+}
+
+.create-ticket-field input,
+.create-ticket-field select,
+.create-ticket-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #263750;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.create-ticket-field input:focus,
+.create-ticket-field select:focus,
+.create-ticket-field textarea:focus {
+  border-color: #294ca5;
+  box-shadow: 0 0 0 3px rgba(41, 76, 165, 0.12);
+}
+
+.create-ticket-field textarea {
+  resize: vertical;
+}
+
+.create-ticket-field select:disabled {
+  background: #edf1f5;
+  cursor: not-allowed;
+}
+
+.create-ticket-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.create-ticket-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .create-ticket-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .create-ticket-field.full-width {
+    grid-column: auto;
+  }
+
+  .create-ticket-actions {
+    flex-direction: column-reverse;
+  }
+
+  .create-ticket-actions button {
+    width: 100%;
+  }
+}
+
+
+
+.manager-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.manager-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #dce5e9;
+  border-radius: 9px;
+  background: white;
+  color: #287d70;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.manager-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.manager-last-updated {
+  display: block;
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
+.manager-spinning {
+  animation: manager-spin 1s linear infinite;
+}
+
+@keyframes manager-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   RECENT TICKETS TABLE
+========================================= */
+
+.agent-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.agent-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.agent-table th {
+  background: #f3f7f6;
+  color: #71858b;
+  text-align: left;
+  padding: 13px 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agent-table td {
+  padding: 14px 11px;
+  border-bottom: 1px solid #edf1f0;
+  color: #526a72;
+  vertical-align: middle;
+}
+
+.agent-table tbody tr {
+  transition: background .2s ease;
+}
+
+.agent-table tbody tr:hover {
+  background: #f8fbfa;
+}
+
+.agent-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Action column alignment */
+
+.agent-dashboard .agent-table th:last-child,
+.agent-dashboard .agent-table td:last-child {
+  width: 100px;
+  min-width: 100px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* View button */
+
+.agent-dashboard .agent-view-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 78px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #e8f5f1;
+  color: #167b72;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.agent-dashboard .agent-view-link:hover {
+  background: #d8eee7;
+  color: #12665e;
+  transform: translateY(-1px);
+}
+
+.agent-dashboard .agent-view-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Ticket number */
+
+.agent-ticket-number {
+  color: #227c74 !important;
+  font-weight: 750;
+}
+
+/* Empty table */
+
+.agent-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #87979c !important;
+}
+
+/* =========================================
+   PRIORITY AND STATUS
+========================================= */
+
+.agent-priority,
+.agent-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #edf2f2;
+  color: #53696f;
+  white-space: nowrap;
+}
+
+.agent-priority.high {
+  color: #bd4b51;
+  background: #fff0ef;
+}
+
+.agent-priority.medium {
+  color: #a16e22;
+  background: #fff5e4;
+}
+
+.agent-priority.low {
+  color: #32836b;
+  background: #e8f6ef;
+}
+
+/* =========================================
+   TICKET STATUS SUMMARY
+========================================= */
+
+.agent-progress-item {
+  margin-top: 20px;
+}
+
+.agent-progress-item > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #637a80;
+}
+
+.agent-progress-item strong {
+  color: #304f56;
+}
+
+.agent-progress-track {
+  height: 8px;
+  background: #edf2f1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.agent-progress-track > div {
+  height: 100%;
+  background: linear-gradient(90deg, #247c72, #65b5a1);
+  border-radius: inherit;
+}
+
+/* =========================================
+   SLA MONITORING
+========================================= */
+
+.agent-sla-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.agent-sla-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #bd8435;
+  background: #fff3e1;
+  border-radius: 13px;
+  margin-bottom: 15px;
+}
+
+.agent-sla-panel > strong {
+  font-size: 38px;
+  color: #bf7b30;
+  margin-top: 17px;
+}
+
+.agent-sla-panel > span {
+  font-size: 12px;
+  color: #85949a;
+}
+
+.agent-sla-panel > a {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #187a72;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* =========================================
+   TICKET TABLE - FIXED WIDTH & STICKY HEADER
+========================================= */
+
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper {
+  width: 100%;
+  max-height: 550px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fit all columns inside available width */
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Sticky header */
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* Wrap long content */
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper th,
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: middle;
+}
+
+/* Prevent long email and subject from expanding columns */
+.tickets-page
+  > section[aria-label="Ticket results"]
+  > .table-wrapper td {
+  max-width: 0;
+}
+
+/* Keep action buttons inside their columns */
+.tickets-page .tickets-row-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+
+
+/* =========================================
+   TICKET FILTER BAR
+========================================= */
+
+.tickets-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   PRIORITY & DEPARTMENT DROPDOWNS
+========================================= */
+
+.tickets-dropdown-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 180px;
+  min-width: 150px;
+  max-width: 220px;
+  gap: 8px;
+  margin: 0;
+}
+
+.tickets-dropdown-filter select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 34px 0 12px;
+
+  color: inherit;
+  background-color: inherit;
+
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+
+  cursor: pointer;
+  outline: none;
+
+  /* Consistent native dropdown arrow */
+  appearance: auto;
+  -webkit-appearance: auto;
+  -moz-appearance: auto;
+}
+
+.tickets-dropdown-filter select:focus {
+  outline: none;
+  border-color: rgba(128, 128, 128, 0.7);
+}
+
+.tickets-dropdown-filter select option {
+  color: initial;
+  background-color: rgb(124, 125, 96);
+}
+
+/* =========================================
+   SEARCH FIELD
+========================================= */
+
+.tickets-filter-bar .search-box {
+  flex: 2 1 240px;
+  min-width: 180px;
+  margin: 0;
+}
+
+/* =========================================
+   STATUS FILTER
+========================================= */
+
+.tickets-status-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 200px;
+  margin: 0;
+}
+
+/* Keep filter controls equal in height */
+
+.tickets-filter-bar .search-box input,
+.tickets-status-filter select,
+.tickets-status-filter input {
+  height: 42px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .tickets-filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .tickets-dropdown-filter {
+    flex: 1 1 calc(50% - 12px);
+    max-width: none;
+  }
+
+  .tickets-filter-bar .search-box {
+    flex: 1 1 100%;
+  }
+
+  .tickets-status-filter {
+    flex: 1 1 calc(50% - 12px);
+    max-width: none;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .tickets-filter-bar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tickets-dropdown-filter,
+  .tickets-filter-bar .search-box,
+  .tickets-status-filter {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .tickets-dropdown-filter select,
+  .tickets-filter-bar .search-box input,
+  .tickets-status-filter select,
+  .tickets-status-filter input {
+    width: 100%;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tickets-filter-bar {
+    gap: 8px;
+  }
+
+  .tickets-dropdown-filter select {
+    font-size: 13px;
+    height: 40px;
+  }
+}
+
+/* =========================================
+   TICKET FILTER BAR
+========================================= */
+
+.tickets-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PRIORITY & DEPARTMENT DROPDOWNS
+========================================= */
+
+.tickets-dropdown-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 190px;
+  min-width: 170px;
+  max-width: 220px;
+  margin: 0;
+  gap: 0;
+}
+
+.tickets-dropdown-filter select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 0 36px 0 14px;
+
+  /* Match All Statuses box */
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  cursor: pointer;
+  outline: none;
+
+  /* Custom dropdown arrow */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px;
+}
+
+/* Dropdown focus */
+
+.tickets-dropdown-filter select:focus {
+  border-color: rgba(128, 128, 128, 0.65);
+  outline: none;
+}
+
+/* Dropdown options */
+
+.tickets-dropdown-filter select option {
+  background-color: white;
+  color: #263449;
+  padding: 10px;
+}
+
+/* =========================================
+   SEARCH FIELD
+========================================= */
+
+.tickets-filter-bar .search-box {
+  flex: 2 1 300px;
+  min-width: 200px;
+  margin: 0;
+}
+
+/* =========================================
+   STATUS FILTER
+========================================= */
+
+.tickets-status-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 190px;
+  min-width: 170px;
+  max-width: 220px;
+  margin: 0;
+}
+
+/* Match control heights */
+
+.tickets-filter-bar .search-box input,
+.tickets-status-filter input,
+.tickets-status-filter select {
+  height: 42px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .tickets-filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .tickets-dropdown-filter,
+  .tickets-status-filter {
+    flex: 1 1 180px;
+    max-width: none;
+  }
+
+  .tickets-filter-bar .search-box {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .tickets-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .tickets-dropdown-filter,
+  .tickets-status-filter,
+  .tickets-filter-bar .search-box {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .tickets-dropdown-filter select {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   TICKETS FILTER PANEL
+========================================= */
+
+.tickets-filter-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tickets-filter-bar {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+.tickets-filter-bar .search-box {
+  display: flex;
+  align-items: center;
+  flex: 1.5 1 220px;
+  min-width: 150px;
+  height: 42px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.tickets-filter-bar .search-box input {
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   STATUS FILTER
+========================================= */
+
+.tickets-status-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 200px;
+  margin: 0;
+}
+
+.tickets-status-filter .status-readonly {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* =========================================
+   PRIORITY & DEPARTMENT DROPDOWNS
+========================================= */
+
+.tickets-dropdown-filter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 165px;
+  min-width: 145px;
+  max-width: 210px;
+  margin: 0;
+}
+
+.tickets-dropdown-filter select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  padding: 0 36px 0 14px;
+  box-sizing: border-box;
+
+  color: inherit;
+  background-color: transparent;
+
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  cursor: pointer;
+  outline: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px;
+}
+
+.tickets-dropdown-filter select:focus {
+  border-color: rgba(128, 128, 128, 0.7);
+  outline: none;
+}
+
+.tickets-dropdown-filter select option {
+  background-color: white;
+  color: #263449;
+}
+
+/* =========================================
+   CLEAR FILTERS + EXPORT EXCEL
+========================================= */
+
+.tickets-filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: auto;
+  margin-left: auto;
+}
+
+/* Clear Filters */
+
+.tickets-filter-actions .tickets-clear-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  min-width: 120px;
+  height: 42px;
+  padding: 0 14px;
+  margin: 0;
+  box-sizing: border-box;
+
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+
+/* Export Excel */
+
+.tickets-filter-actions .tickets-export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: auto;
+  min-width: 130px;
+  height: 42px;
+  padding: 0 14px;
+  margin: 0;
+  box-sizing: border-box;
+
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+
+/* Button hover */
+
+.tickets-filter-actions .tickets-clear-filter:hover,
+.tickets-filter-actions .tickets-export-btn:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.08);
+  border-color: rgba(128, 128, 128, 0.65);
+}
+
+.tickets-filter-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.tickets-filter-actions .tickets-export-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   FILTER INFORMATION
+========================================= */
+
+.tickets-filter-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1199px) {
+  .tickets-filter-bar {
+    flex-wrap: wrap !important;
+  }
+
+  .tickets-filter-bar .search-box {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .tickets-status-filter,
+  .tickets-dropdown-filter {
+    flex: 1 1 180px;
+    max-width: none;
+  }
+
+  .tickets-filter-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .tickets-filter-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+
+  .tickets-filter-bar .search-box,
+  .tickets-status-filter,
+  .tickets-dropdown-filter {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .tickets-filter-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .tickets-filter-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .tickets-filter-info {
+    gap: 10px;
+  }
+}

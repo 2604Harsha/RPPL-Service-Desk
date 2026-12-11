@@ -1,0 +1,9 @@
+/* Import this single file from main.jsx / index.jsx. */
+@import "./01-foundation.css";
+@import "./02-auth-feedback.css";
+@import "./tickets.css";
+@import "./03-sidebar-employee.css";
+@import "./04-agent-dashboard.css";
+@import "./05-animations.css";
+@import "./07-notifications-calendar.css";
+@import "./06-department-dashboard.css";
